@@ -1,0 +1,20 @@
+//create product and add in data base and send a response 
+STAGE 1 — React state (OBJECT)  ,Data BEFORE sending to backend
+STAGE 2 — Zustand converting object → JSON string
+STAGE 3 — Request reaches backend (JSON string → JS object)
+STAGE 4 — Data saved to MongoDB (Document)
+STAGE 5 — Backend sends response (OBJECT → JSON automatically)
+STAGE 6 — Zustand receives JSON → converted to JS object
+STAGE 7 — React receives it & updates UI
+
+ 
+| Stage | Location             | Type              |
+| ----- | -------------------- | ----------------- |
+| 1     | React (CreatePage)   | JS Object         |
+| 2     | Zustand before fetch | JS Object         |
+| 3     | Fetch Body           | JSON String       |
+| 4     | Express receives     | JS Object         |
+| 5     | Mongoose             | Mongoose Document |
+| 6     | Backend Response     | JS Object → JSON  |
+| 7     | Zustand receives     | JS Object         |
+| 8     | React reads response | JS Object         |

@@ -1,0 +1,77 @@
+
+
+this is all about request only 
+You said:
+property of request
+✅ request (or req) in Express
+When you write something like:
+app.post('/example', (request, response) => {
+  // request is the object we're talking about
+});
+
+
+The request object has many useful properties. Here are the most commonly used ones:
+🔹 request.body
+🔍 Contains the data sent by the client in the request body (like a form or JSON).
+📦 Only works when you use this middleware:
+app.use(express.json()); // for JSON
+app.use(express.urlencoded({ extended: true })); // for form data
+✅ Example:
+POST /api/product
+{
+  "name": "Laptop",
+  "price": 999
+}
+request.body → { name: "Laptop", price: 999 }
+
+
+🔹 request.params
+🔍 Gets route parameters (from the URL).
+Used when you define URLs like /api/products/:id.
+GET /api/products/123
+request.params → { id: "123" }
+
+
+🔹 request.query
+🔍 Contains query string data (used for filtering, search, etc.)
+Query params come after ? in the URL.
+GET /api/products?category=mobile&sort=price
+request.query → { category: "mobile", sort: "price" }
+
+
+
+🔹 request.headers
+🔍 Contains metadata sent by client (like Content-Type, Authorization, etc.)
+Often used for authentication (tokens).
+request.headers['authorization'] → "Bearer abcd123"
+🔹 request.method
+🔍 Tells which HTTP method was used: GET, POST, PUT, DELETE, etc.
+
+
+request.method → "POST"
+🔹 request.url
+🔍 The full path the client requested.
+request.url → "/api/products?sort=name"
+
+🔹 request.originalUrl
+Same as .url but always gives the full original URL.
+
+🔹 request.ip
+🔍 Shows the IP address of the client (browser/user).
+
+🧠 Summary Table:
+Property	Description	Example
+req.body	Data from body (POST/PUT)	{ name: "pen" }
+req.params	URL params like /user/:id	{ id: "5" }
+req.query	Query params like ?sort=name	{ sort: "name" }
+req.headers	Metadata like auth tokens	{ authorization: "..." }
+req.method	HTTP method used	"GET"
+req.url	URL path	"/api/products"
+
+
+
+
+req.body → when client sends JSON in POST/PUT
+req.params → when client sends an ID in URL
+req.query → when client sends filters in query string
+So req is always passed, but it's only used when needed

@@ -1,0 +1,58 @@
+.env is a plain text file used to store environment variables for your app.
+These are usually secret or configurable values like:
+API keys 🔑
+Database URLs 🗃️
+Port numbers 🔌
+Login credentials 🧑‍💻
+
+
+
+Why use .env?
+Reason	Description
+🔐 Security	Keeps secrets out of your code (never commit .env to GitHub).
+⚙️ Configuration	Easy to change settings without touching your main code.
+💻 Environment specific values	You can use different .env files for development, testing, production, etc.
+
+
+
+ Example .env file:
+env
+Copy
+Edit
+PORT=3000
+MONGO_URI=mongodb://localhost:27017/myapp
+JWT_SECRET=supersecretkey123
+🧠 It’s just key-value pairs.
+
+✅ Why use .env?
+Reason	Description
+🔐 Security	Keeps secrets out of your code (never commit .env to GitHub).
+⚙️ Configuration	Easy to change settings without touching your main code.
+💻 Environment specific values	You can use different .env files for development, testing, production, etc.
+
+🧰 How to use .env in Node.js / Express?
+1. Install dotenv package:
+npm install dotenv
+2. In your main file (e.g., app.js or index.js), add:
+require('dotenv').config();
+
+
+3. Access variables using process.env:
+
+const port = process.env.PORT || 5000;
+
+app.listen(port, () => {
+  console.log(`Server running on port ${port}`);
+});
+Now the port number is read from the .env file.
+
+🛡️ Don't forget:
+Always add .env to your .gitignore file:
+# .gitignore
+.env
+This keeps your secret keys and config out of GitHub or public repositories
+
+
+.env file	Stores sensitive or configurable values
+dotenv module	Loads those values into process.env
+process.env	Lets you use those values in your app

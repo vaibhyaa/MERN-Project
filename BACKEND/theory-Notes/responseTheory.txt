@@ -1,0 +1,52 @@
+Code	Explanation
+res	Short for response :- This object is used to send data from the server to the client. You use it to respond to the client’s request.
+.status(200):- This sets the HTTP status code to 200, which means "OK" / success. You're telling the client that the request was successful.
+.json({...}):- Sends a JSON response (JavaScript Object Notation). This is how APIs usually send data. The object inside json() is what will be sent back to the client
+
+| Part                   | Meaning                                          |
+| ---------------------- | ------------------------------------------------ |
+| `res`                  | Response object (to send data back to client)    |
+| `status(200)`          | HTTP status code meaning OK/success              |
+| `json(...)`            | Sends data in JSON format                        |
+| `success: true`        | Letting the client know the operation worked     |
+| `data: updatedProduct` | Sending the updated product as the response data |
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+res stands for response — it's an object provided by Express to help send back a reply to the client (browser, Postman, frontend, etc.) after receiving a request.
+
+| Method           | Purpose                                          | Example                             |
+| ---------------- | ------------------------------------------------ | ----------------------------------- |
+| `res.send()`     | Sends a plain text or HTML or any other response | `res.send("Welcome")`               |
+| `res.json()`     | Sends a JSON response                            | `res.json({ message: "Success" })`  |
+| `res.status()`   | Sets the HTTP status code (like 200, 404, 500)   | `res.status(404).send("Not Found")` |
+| `res.redirect()` | Redirects to another URL                         | `res.redirect("/login")`            |
+| `res.end()`      | Ends the response without sending any data       | `res.end()`                         |
+
+
+
+| Code  | Meaning      | When to use                                                  |
+| ----- | ------------ | ------------------------------------------------------------ |
+| `200` | OK           | When everything worked                                       |
+| `201` | Created      | When a resource is successfully created (like a new product) |
+| `400` | Bad Request  | When client sends invalid/missing data                       |
+| `404` | Not Found    | When item with given ID is not found                         |
+| `500` | Server Error | When something went wrong on the server side                 |
+
+
+| `res.send()`                          | `res.json()`                             |
+| ------------------------------------- | ---------------------------------------- |
+| Can send strings, buffers, or objects | Specifically sends a JSON response       |
+| Not always suitable for frontend apps | Best for APIs / frontend expecting JSON  |
+| Example: `res.send("Hello")`          | Example: `res.json({ name: "Vaibhav" })` |
+
+
+
+| Method           | What it does                 |
+| ---------------- | ---------------------------- |
+| `res.send()`     | Send general response        |
+| `res.json()`     | Send JSON data               |
+| `res.status()`   | Set status code              |
+| `res.redirect()` | Redirect user to another URL |
+| `res.set()`      | Set response headers         |
+| `res.end()`      | End the response             |

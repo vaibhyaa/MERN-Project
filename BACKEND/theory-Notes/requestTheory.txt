@@ -1,0 +1,33 @@
+What is the req (request) object?
+The req object holds all the information that the client sends to your Express server.
+
+It can include:
+From Client	Accessed as req.<property>	Example
+URL parameters	req.params	/api/products/:id
+Query string	req.query	/api/products?limit=5
+Request body (data)	req.body	POST/PUT body JSON
+Request headers	req.headers	Authorization token etc.
+Method and URL	req.method, req.url	GET, /api/products
+
+🔸 When you use req depends on what you're doing:
+Operation Type	Do You Use req?	Why?
+GET /api/products (get all)	❌ No need	Just return all from DB — no input needed from client
+GET /api/products/:id	✅ Yes → req.params.id	You need the ID that the client requested
+POST /api/products	✅ Yes → req.body	You need the data client sent to create product
+PUT /api/products/:id	✅ Yes → req.params.id & req.body	You need ID and new data to update product
+DELETE /api/products/:id	✅ Yes → req.params.id	You need the ID to know what to delete
+
+✅ Summary:
+You only use req when:
+You need data from the client
+Like ID (in req.params)
+Form or JSON data (in req.body)
+Query values (in req.query)
+Headers (in req.headers)
+If your route does not need anything from the client (like "get all products"), then you may not use req at all.
+
+🔁 Real-Life Analogy:
+Think of your Express server like a restaurant waiter:
+Sometimes a customer just asks for the menu → no extra info → no req needed.
+Sometimes they place an order → they give you details (dish, quantity, etc.) → req.body
+Sometimes they ask for a specific item by name or ID → req.params.id

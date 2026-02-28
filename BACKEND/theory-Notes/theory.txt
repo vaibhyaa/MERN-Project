@@ -1,0 +1,133 @@
+ Why use models/?
+📦 It keeps your database logic organized.
+🧩 It lets you define schemas (like blueprints) for your MongoDB collections.
+🧠 Mongoose uses these models to interact with the database easily (CRUD: Create, Read, Update, Delete).
+
+1)
+import mongoose from 'mongoose';
+You are importing the Mongoose library.
+Mongoose helps you:
+Define a structure (schema) for documents (like rows in SQL).
+Interact with MongoDB using JavaScript.
+
+2)
+const productSchema = new mongoose.Schema({ ... })
+This line creates a new Schema.
+🧠 A schema is a blueprint for your data(productSchema blueprint). It tells Mongoose:
+"Every product must have a name, price, and image — and what type each should be.
+
+ name: { type: String, required: true }
+🔤 The name of the product.
+type: String → It must be a string (text).
+required: true → You must provide a name, or MongoDB will throw an error
+
+price: { type: Number, required: true }
+💰 The price of the product.
+type: Number → Must be a number (not text).
+required: true → Required field
+
+image: { type: String, required: true }
+🖼️ URL or path to the product image.
+type: String → Must be a string (probably a URL or file path).
+required: true → Cannot be left empty
+
+ Extra options: { timestamps: true }
+This is not part of the product data, but adds metadata automatically.
+✅ Mongoose will automatically add two fields:
+createdAt: when the document was first created
+updatedAt: when the document was last updated
+
+
+
+
+
+
+const Product=mongoose.model('Product',productSchema);
+Word-by-word explanation:
+✅ mongoose.model(...)
+This is a Mongoose function that does 2 main things:
+Creates a "Model" class
+Links it to a MongoDB collection
+✅ 'Product'
+This is the name of the model.
+Mongoose automatically creates a MongoDB collection called products (plural + lowercase).
+So 'Product' → collection in MongoDB = products
+
+🧠 Think of it like:
+"Hey MongoDB, I want to work with a table (collection) of products."
+✅ productSchema
+This is the blueprint you defined earlier:
+
+
+const productSchema = new mongoose.Schema({
+  name: { type: String, required: true },
+  price: { type: Number, required: true },
+  image: { type: String, required: true },
+}, {
+  timestamps: true
+});
+It tells Mongoose:
+
+"Each product must have a name, price, and image — and track timestamps too."
+✅ const Product = ...
+This defines a Model object called Product
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const Product = mongoose.model('Product'* , productSchema);
+will the collection in the database be called Product or products?
+
+✅ Answer:
+It will be called products — lowercase and plural, even though you wrote 'Product'.
+
+🔎 Why?
+Mongoose automatically converts the model name into a collection name using these rules:
+Model Name	MongoDB Collection Name
+'Product'	products
+'User'	users
+'Order'	orders
+'Person'	people (special case)
+✅ Mongoose changes the first letter to lowercase and adds an "s" (makes it plural) by default.
+
+🧠 Real-life example:
+const Product = mongoose.model('Product', productSchema);
+Then you do:
+
+await Product.create({ name: 'Phone', price: 500, image: 'phone.jpg' });
+What happens in MongoDB:
+A new document will be created in the collection named products, like this:
+{
+  "_id": "abc123",
+  "name": "Phone",
+  "price": 500,
+  "image": "phone.jpg",
+  "createdAt": "...",
+  "updatedAt": "..."
+}
+So even though your model is called Product, the collection inside MongoDB is called products.
+
+❓Can I change the collection name manually?
+Yes!
+
+You can manually set the collection name like this:
+const Product = mongoose.model('Product', productSchema, 'MyProducts');
+This will force MongoDB to use the collection name: MyProducts.
+
+✅ Summary:
+You Write (Model)	MongoDB Will Use (Collection)
+'Product'	products
+'User'	users
+'BlogPost'	blogposts
+
+Mongoose does this automatically unless you tell it otherwise.
